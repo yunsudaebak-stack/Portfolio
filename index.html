@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="차윤수 포트폴리오 | 숫자로 마음을 읽고 경험을 움직이는 사람" name="description"/>
+<title>차윤수 | Portfolio</title>
+<style>
+    :root{
+      --bg:#050606;
+      --bg-2:#0b0f0d;
+      --surface:rgba(255,255,255,.055);
+      --surface-strong:rgba(255,255,255,.08);
+      --surface-soft:rgba(255,255,255,.07);
+      --line:rgba(255,255,255,.16);
+      --line-2:rgba(255,255,255,.10);
+      --text:#f4f7ff;
+      --muted:#a9b2d0;
+      --primary:#00e676;
+      --primary-2:#68ffb0;
+      --accent:#1eff8a;
+      --accent-2:#7df8ff;
+      --success:#84ffb3;
+      --warning:#ffd166;
+      --shadow:0 24px 70px rgba(0,0,0,.42);
+      --radius:30px;
+      --max:1180px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR","Apple SD Gothic Neo",Arial,sans-serif;
+      color:var(--text);
+      background: radial-gradient(circle at 12% 0, rgba(0,230,118,.22), transparent 32rem), radial-gradient(circle at 86% 12%, rgba(125,248,255,.10), transparent 26rem), linear-gradient(180deg,#050606 0%, #080b0a 42%, #050606 100%);
+      line-height:1.72;
+      word-break:keep-all;
+      position:relative;
+      overflow-x:hidden;
+    }
+    body::before{
+      content:"";
+      position:fixed; inset:0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+      background-size:36px 36px;
+      mask-image:linear-gradient(180deg, rgba(0,0,0,.8), rgba(0,0,0,.18));
+      pointer-events:none;
+      z-index:-1;
+    }
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%}
+    .container{width:min(var(--max), calc(100% - 40px)); margin:0 auto}
+    .skip{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+    .skip:focus{left:16px;top:16px;width:auto;height:auto;background:#fff;color:#111;padding:12px;border-radius:12px;z-index:99}
+
+    header{
+      position:sticky; top:0; z-index:30;
+      backdrop-filter:blur(18px);
+      background:rgba(7,7,22,.66);
+      border-bottom:1px solid var(--line-2);
+    }
+    .nav{height:74px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:850;letter-spacing:-.02em}
+    .brand-mark{
+      width:42px;height:42px;border-radius:14px;display:grid;place-items:center;
+      background:linear-gradient(135deg,var(--primary),var(--accent));
+      box-shadow:0 12px 28px rgba(92,70,255,.35);
+      font-size:.96rem;font-weight:950;color:#fff;
+      position:relative;overflow:hidden;
+    }
+    .brand-mark::after{
+      content:""; position:absolute; inset:1px; border-radius:13px;
+      border:1px solid rgba(255,255,255,.18);
+    }
+    .brand span:last-child{font-size:1rem}
+    .nav-links{display:flex;align-items:center;gap:8px;font-size:.96rem;color:#dce4ff}
+    .nav-links a{padding:9px 12px;border-radius:999px;color:#cdd7f6}
+    .nav-links a:hover{background:rgba(255,255,255,.06); color:#fff}
+    .menu-btn{display:none;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff;border-radius:12px;padding:9px 11px;font-weight:850}
+
+    .hero{padding:92px 0 42px; position:relative}
+    .hero-grid{display:grid;grid-template-columns:1.16fr .84fr;gap:28px;align-items:center}
+    .eyebrow{
+      display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border-radius:999px;
+      border:1px solid rgba(123,109,255,.34); background:rgba(255,255,255,.04);
+      color:#dfd9ff;font-weight:800;font-size:.9rem;
+      box-shadow:0 12px 28px rgba(0,0,0,.16);
+    }
+    .eyebrow::before{
+      content:""; width:10px; height:10px; border-radius:50%;
+      background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      box-shadow:0 0 0 5px rgba(243,35,255,.12);
+    }
+    h1{font-size:clamp(2.8rem, 6vw, 5.6rem);line-height:1.02;letter-spacing:-.075em;margin:18px 0 18px}
+    .gradient{
+      background:linear-gradient(135deg,#fff 10%, #c6beff 36%, var(--accent) 68%, var(--accent-2) 100%);
+      -webkit-background-clip:text;background-clip:text;color:transparent;
+    }
+    .lead{max-width:760px;margin:0 0 28px;color:#c2cae6;font-size:clamp(1.04rem,2vw,1.26rem)}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:8px;
+      padding:13px 18px;border-radius:999px;font-weight:850;border:1px solid transparent;
+      transition:.2s transform,.2s box-shadow,.2s background,.2s border-color;
+    }
+    .btn:hover{transform:translateY(-2px)}
+    .btn.primary{
+      background:linear-gradient(135deg,var(--primary),var(--accent)); color:#fff;
+      box-shadow:0 18px 40px rgba(92,70,255,.3);
+    }
+    .btn.secondary{background:rgba(255,255,255,.04);border-color:var(--line);color:#fff}
+    .btn.small{padding:9px 13px;font-size:.9rem}
+
+    .glass{
+      background:var(--surface);
+      border:1px solid var(--line);
+      box-shadow:var(--shadow);
+      border-radius:var(--radius);
+      backdrop-filter:blur(18px);
+    }
+
+    .hero-card{padding:24px;position:relative;overflow:hidden}
+    .hero-card::before,
+    .hero-card::after{
+      content:""; position:absolute; border-radius:50%; filter:blur(8px); pointer-events:none;
+    }
+    .hero-card::before{width:140px;height:140px;right:-30px;top:-30px;background:rgba(92,70,255,.24)}
+    .hero-card::after{width:120px;height:120px;left:-20px;bottom:-20px;background:rgba(243,35,255,.16)}
+    .profile{display:flex;gap:18px;align-items:center;margin-bottom:18px;position:relative;z-index:1}
+    .avatar{
+      width:92px;height:92px;border-radius:30px;display:block;overflow:hidden;
+      background:linear-gradient(135deg,#8d86ff,#5c46ff 55%, #f323ff);
+      box-shadow:0 20px 35px rgba(92,70,255,.32);
+      flex:none;border:1px solid rgba(255,255,255,.16);
+    }
+    .avatar img{width:100%;height:100%;object-fit:cover;display:block;object-position:center top;}
+    .profile h2{margin:0;font-size:1.55rem;letter-spacing:-.04em}
+    .profile p{margin:4px 0 0;color:var(--muted)}
+    .data-badges{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;position:relative;z-index:1}
+    .data-badge{padding:14px 14px 13px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09)}
+    .data-badge strong{display:block;font-size:1.18rem;color:#fff;letter-spacing:-.03em}
+    .data-badge span{display:block;margin-top:4px;color:#bac4e5;font-size:.85rem;line-height:1.4}
+    .hero-note{margin-top:12px;padding:14px 15px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);color:#c6d0ec;font-size:.93rem;position:relative;z-index:1}
+
+    section{padding:88px 0}
+    .section-head{display:flex;justify-content:space-between;gap:28px;align-items:end;margin-bottom:38px}
+    .section-kicker{font-weight:900;color:#cabfff;letter-spacing:.08em;text-transform:uppercase;font-size:.8rem}
+    h2.section-title{font-size:clamp(2rem,4vw,3.2rem);line-height:1.12;margin:6px 0 0;letter-spacing:-.06em}
+    .section-desc{max-width:560px;margin:0;color:var(--muted)}
+
+    .metrics{padding-top:44px;padding-bottom:42px}
+    .metrics-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
+    .metric{padding:18px 16px}
+    .metric strong{display:block;font-size:1.66rem;line-height:1.08;letter-spacing:-.05em;color:#fff}
+    .metric span{display:block;margin-top:7px;color:#b1bad8;font-size:.9rem;line-height:1.4}
+    .metric em{display:inline-flex;margin-top:8px;font-style:normal;color:#e8ddff;font-size:.76rem;padding:4px 8px;border-radius:999px;background:rgba(92,70,255,.16);border:1px solid rgba(123,109,255,.2)}
+
+    .fit-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+    .fit-card{padding:30px;min-height:240px;position:relative;overflow:hidden}
+    .fit-card::after{content:"";position:absolute;right:-20px;bottom:-25px;width:90px;height:90px;border-radius:22px;transform:rotate(18deg);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.05)}
+    .fit-card .mini{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;font-weight:850;color:#d7ccff;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);margin-bottom:14px}
+    .fit-card h3{margin:0 0 10px;font-size:1.25rem;letter-spacing:-.03em}
+    .fit-card p{margin:0;color:var(--muted);font-size:.95rem}
+
+    .dashboard{display:grid;grid-template-columns:.92fr 1.08fr;gap:30px}
+    .panel{padding:32px}
+    .panel h3{margin:0 0 14px;font-size:1.25rem;letter-spacing:-.03em}
+    .facts{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+    .facts li{display:grid;grid-template-columns:114px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+    .facts li:last-child{border-bottom:0}
+    .facts b{color:#fff}
+    .facts span{color:#bac4e5}
+    .strength-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:24px}
+    .strength{padding:16px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+    .strength b{display:block;margin-bottom:5px}
+    .strength span{display:block;color:var(--muted);font-size:.92rem;line-height:1.5}
+
+    .logic{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:26px}
+    .logic-card{padding:16px;border-radius:18px;background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.07)}
+    .logic-card b{display:block;margin-bottom:6px}
+    .logic-card span{color:var(--muted);font-size:.9rem;line-height:1.48}
+
+    .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px}
+    .filter{cursor:pointer;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#d0d8f6;border-radius:999px;padding:9px 13px;font-weight:800}
+    .filter.active{background:linear-gradient(135deg,var(--primary),var(--accent));border-color:transparent;color:#fff}
+    .role-filters{display:none;margin:-18px 0 30px;padding:16px;border-radius:20px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08)}
+    .role-filters.show{display:block}
+    .role-filter-label{font-size:.82rem;color:#9aa7c7;margin-bottom:10px;font-weight:850;letter-spacing:-.02em}
+    .role-filter-buttons{display:flex;gap:8px;flex-wrap:wrap}
+    .role-filter{cursor:pointer;border:1px solid rgba(85,215,255,.14);background:rgba(85,215,255,.06);color:#cfeeff;border-radius:999px;padding:8px 11px;font-weight:850;font-size:.84rem}
+    .role-filter.active{background:rgba(85,215,255,.18);border-color:rgba(85,215,255,.38);color:#fff}
+    .role-filter:hover{border-color:rgba(85,215,255,.42);background:rgba(85,215,255,.12)}
+    .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:30px}
+    .project-card{padding:30px;display:flex;flex-direction:column;gap:22px;min-height:440px}
+    .project-top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:8px}
+    .tag-row{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:18px}
+    .tag{display:inline-flex;padding:5px 9px;border-radius:999px;background:rgba(92,70,255,.16);color:#e8ddff;font-size:.78rem;font-weight:850;border:1px solid rgba(123,109,255,.18)}
+    .tag.alt{background:rgba(85,215,255,.12);color:#c7f2ff;border-color:rgba(85,215,255,.14)}
+    .tag.warn{background:rgba(255,209,102,.12);color:#ffe9b0;border-color:rgba(255,209,102,.16)}
+    .tag.green{background:rgba(80,220,150,.13);color:#c8ffe2;border-color:rgba(80,220,150,.22)}
+    .tag.industry{background:rgba(80,220,150,.13);color:#c8ffe2;border-color:rgba(80,220,150,.22)}
+    .tag.role{background:rgba(85,215,255,.12);color:#c7f2ff;border-color:rgba(85,215,255,.16)}
+    .project-card h3{font-size:1.38rem;line-height:1.24;margin:0;letter-spacing:-.04em}
+    .period{color:var(--muted);font-size:.9rem;white-space:nowrap}
+    .case-grid{display:grid;gap:16px}
+    .case-block{padding:18px;border-radius:20px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+    .case-block b{display:block;margin-bottom:5px;color:#fff}
+    .case-block p{margin:0;color:#bac4e5;font-size:.95rem}
+
+    .role-summary{padding:18px;border-radius:20px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08)}
+    .role-summary b{display:block;margin-bottom:6px;color:#fff}
+    .role-summary p{margin:0;color:#bac4e5;font-size:.94rem;line-height:1.55}
+    .activity-stack{display:grid;gap:12px}
+    .activity-item{padding:16px;border-radius:18px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08)}
+    .activity-label{display:inline-flex;margin-bottom:8px;padding:4px 8px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08);color:#dfe6ff;font-weight:850;font-size:.76rem}
+    .activity-item h4{margin:0 0 6px;font-size:1rem;letter-spacing:-.02em;color:#fff}
+    .activity-item p{margin:0;color:#bac4e5;font-size:.92rem;line-height:1.58}
+    .activity-table{display:grid;gap:0;margin-top:12px;border:1px solid rgba(255,255,255,.09);border-radius:16px;overflow:hidden;background:rgba(255,255,255,.035)}
+    .activity-row{display:grid;grid-template-columns:88px 1fr;border-bottom:1px solid rgba(255,255,255,.075)}
+    .activity-row:last-child{border-bottom:0}
+    .activity-cell{padding:12px 14px;font-size:.91rem;line-height:1.55}
+    .activity-key{color:#fff;font-weight:900;background:rgba(255,255,255,.05);border-right:1px solid rgba(255,255,255,.075);display:flex;align-items:flex-start}
+    .activity-value{color:#bac4e5}
+    @media (max-width:560px){.activity-row{grid-template-columns:1fr}.activity-key{border-right:0;border-bottom:1px solid rgba(255,255,255,.06);padding-bottom:6px}.activity-value{padding-top:10px}}
+
+    .impact{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:auto}
+    .impact div{padding:16px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07)}
+    .impact strong{display:block;color:#fff;font-size:1.2rem;line-height:1.1}
+    .impact span{display:block;color:#b5c0dd;font-size:.82rem;margin-top:4px;line-height:1.35}
+
+    .impact a{display:block;padding:16px;border-radius:18px;background:rgba(92,70,255,.10);border:1px solid rgba(123,109,255,.22);transition:.2s transform,.2s border-color,.2s background}
+    .impact a:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.22);background:rgba(92,70,255,.16)}
+    .impact a strong{display:block;color:#fff;font-size:1.2rem;line-height:1.1}
+    .impact a span{display:block;color:#b5c0dd;font-size:.82rem;margin-top:4px;line-height:1.35}
+    .impact a.contract-link{background:rgba(255,209,102,.13);border-color:rgba(255,209,102,.34);box-shadow:0 0 0 1px rgba(255,209,102,.04) inset}
+    .impact a.contract-link:hover{background:rgba(255,209,102,.20);border-color:rgba(255,209,102,.58)}
+    .impact a.contract-link strong{color:#fff2bf}
+    .impact a.contract-link span{color:#ffe9b0}
+    .impact .sponsor-red{background:rgba(255,92,92,.14);border-color:rgba(255,122,122,.38);box-shadow:0 0 0 1px rgba(255,92,92,.05) inset}
+    .impact .sponsor-red strong{color:#ffd1d1}
+    .impact .sponsor-red span{color:#ffc1c1}
+    .impact .sponsor-green{background:rgba(80,220,150,.13);border-color:rgba(80,220,150,.32);box-shadow:0 0 0 1px rgba(80,220,150,.05) inset}
+    .impact .sponsor-green strong{color:#d9ffe9}
+    .impact .sponsor-green span{color:#c8ffe2}
+    .impact a.report-link{display:block;padding:16px;border-radius:18px;background:rgba(255,209,102,.13);border:1px solid rgba(255,209,102,.34);box-shadow:0 0 0 1px rgba(255,209,102,.04) inset;transition:.2s transform,.2s border-color,.2s background}
+    .impact a.report-link:hover{transform:translateY(-2px);border-color:rgba(255,209,102,.58);background:rgba(255,209,102,.20)}
+    .impact a.report-link strong{display:block;color:#fff2bf;font-size:1.2rem;line-height:1.1}
+    .impact a.report-link span{display:block;color:#ffe9b0;font-size:.82rem;margin-top:4px;line-height:1.35}
+    .impact a.award-link{display:block;padding:16px;border-radius:18px;background:rgba(80,220,150,.13);border:1px solid rgba(80,220,150,.28);box-shadow:0 0 0 1px rgba(80,220,150,.04) inset;transition:.2s transform,.2s border-color,.2s background}
+    .impact a.award-link:hover{transform:translateY(-2px);border-color:rgba(80,220,150,.52);background:rgba(80,220,150,.20)}
+    .impact a.award-link strong{display:block;color:#d9ffe9;font-size:1.2rem;line-height:1.1}
+    .impact a.award-link span{display:block;color:#c8ffe2;font-size:.82rem;margin-top:4px;line-height:1.35}
+    .impact a.instagram-link{display:block;padding:16px;border-radius:18px;background:linear-gradient(135deg,rgba(131,58,180,.22),rgba(225,48,108,.18),rgba(245,96,64,.16));border:1px solid rgba(225,48,108,.34);box-shadow:0 0 0 1px rgba(255,255,255,.04) inset;transition:.2s transform,.2s border-color,.2s background}
+    .impact a.instagram-link:hover{transform:translateY(-2px);border-color:rgba(225,48,108,.62);background:linear-gradient(135deg,rgba(131,58,180,.32),rgba(225,48,108,.26),rgba(245,96,64,.24))}
+    .impact a.instagram-link strong{display:block;color:#ffe1ef;font-size:1.2rem;line-height:1.1}
+    .impact a.instagram-link span{display:block;color:#ffd3e3;font-size:.82rem;margin-top:4px;line-height:1.35}
+    .title-with-logo{display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap}
+    .title-logo{width:40px;height:40px;object-fit:contain;border-radius:12px;background:rgba(255,255,255,.06);padding:3px;box-shadow:0 0 0 1px rgba(255,255,255,.08) inset}
+    .award-link.hankyung{background:linear-gradient(135deg, rgba(0,168,132,.20), rgba(0,118,255,.16));border:1px solid rgba(0,168,132,.34);box-shadow:0 0 0 1px rgba(255,255,255,.04) inset}
+    .award-link.hankyung:hover{background:linear-gradient(135deg, rgba(0,168,132,.30), rgba(0,118,255,.24));border-color:rgba(0,168,132,.52)}
+    .award-link.hankyung strong{color:#dcfff6}
+    .award-link.hankyung span{color:#cbfff0}
+    .future-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+    .future-card{padding:22px;border-radius:22px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08);cursor:pointer;transition:transform .2s ease,border-color .2s ease,background .2s ease}
+    .future-card:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.2);background:rgba(255,255,255,.06)}
+    .future-card summary{list-style:none;display:flex;justify-content:space-between;align-items:flex-start;gap:14px;cursor:pointer}
+    .future-card summary::-webkit-details-marker{display:none}
+    .future-card .future-date{display:inline-flex;margin-bottom:8px;padding:4px 10px;border-radius:999px;background:rgba(85,215,255,.1);border:1px solid rgba(85,215,255,.16);color:#c7f2ff;font-size:.78rem;font-weight:800}
+    .future-card h3{margin:0 0 4px;font-size:1.1rem}
+    .future-card p{margin:0;color:var(--muted);font-size:.94rem;line-height:1.55}
+    .future-card .expand{color:#d6def9;font-size:1.15rem;line-height:1;font-weight:800}
+    .future-card[open] .expand{transform:rotate(45deg)}
+    .future-card .future-body{margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.08)}
+    @media (max-width:860px){.future-grid{grid-template-columns:1fr}}
+
+
+    .project-links{display:flex;gap:9px;flex-wrap:wrap;margin-top:2px}
+
+    .timeline{position:relative;display:grid;gap:22px}
+    .timeline::before{content:"";position:absolute;left:18px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg, rgba(92,70,255,.9), rgba(243,35,255,.45))}
+    .time-item{position:relative;display:grid;grid-template-columns:72px 1fr;gap:18px;align-items:start}
+    .dot{position:absolute;left:10px;top:7px;width:18px;height:18px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--accent));border:4px solid #0b0d1c;box-shadow:0 0 0 1px rgba(255,255,255,.14)}
+    .year{font-weight:900;color:#d8d0ff;padding-left:34px;line-height:1.25}
+    .time-content{padding:16px 18px;border-radius:20px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);box-shadow:0 10px 28px rgba(0,0,0,.12)}
+    .time-content b{display:block;margin-bottom:4px}
+    .time-content span{color:var(--muted);font-size:.95rem}
+
+    .skills-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+    .skill{padding:20px;border-radius:22px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+    .skill h3{margin:0 0 8px;font-size:1.07rem}
+    .skill p{margin:0;color:var(--muted);font-size:.94rem}
+
+    .proof{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:stretch}
+    .proof-card{padding:28px;position:relative;overflow:hidden;background:linear-gradient(135deg, rgba(92,70,255,.36), rgba(243,35,255,.20));border:1px solid rgba(255,255,255,.12)}
+    .proof-card::after{content:"";position:absolute;right:-44px;bottom:-56px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.08)}
+    .proof-card h3{position:relative;margin:0 0 10px;font-size:1.72rem;letter-spacing:-.04em}
+    .proof-card p{position:relative;margin:0 0 18px;color:#ebe6ff}
+
+    .contact{padding:34px;display:grid;grid-template-columns:1fr auto;gap:22px;align-items:center}
+    .contact h2{font-size:clamp(2rem,4vw,3.1rem);line-height:1.12;margin:0 0 10px;letter-spacing:-.06em}
+    .contact p{margin:0;color:var(--muted);max-width:680px}
+
+    footer{padding:36px 0 50px;color:var(--muted);font-size:.92rem}
+    .footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.08);padding-top:20px}
+    .to-top{position:fixed;right:20px;bottom:20px;width:46px;height:46px;border-radius:16px;border:1px solid var(--line);background:rgba(17,20,38,.88);color:#fff;display:grid;place-items:center;box-shadow:0 12px 28px rgba(0,0,0,.2);opacity:0;pointer-events:none;transition:.2s}
+    .to-top.show{opacity:1;pointer-events:auto}
+
+    @media (max-width:1024px){
+      .hero-grid,.dashboard,.proof,.contact{grid-template-columns:1fr}
+      .metrics-grid{grid-template-columns:repeat(3,1fr)}
+      .fit-grid{grid-template-columns:1fr 1fr}
+      .projects{grid-template-columns:1fr}
+      .skills-grid{grid-template-columns:repeat(2,1fr)}
+      .logic{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:720px){
+      .container{width:min(100% - 28px, var(--max))}
+      .nav-links{display:none;position:absolute;top:74px;left:14px;right:14px;background:rgba(10,11,23,.96);border:1px solid var(--line);border-radius:20px;padding:10px;box-shadow:var(--shadow);flex-direction:column;align-items:stretch}
+      .nav-links.open{display:flex}
+      .nav-links a{padding:12px 14px}
+      .menu-btn{display:inline-flex}
+      .hero{padding:56px 0 24px}
+      .metrics-grid,.fit-grid{grid-template-columns:repeat(2,1fr)}
+      .section-head{display:block}
+      .section-desc{margin-top:12px}
+      .skills-grid,.logic,.strength-grid{grid-template-columns:1fr}
+      .facts li{grid-template-columns:1fr;gap:2px}
+      .impact{grid-template-columns:1fr}
+      .project-top{display:block}
+      .period{display:block;margin-top:8px}
+      .data-badges{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width:460px){
+      .metrics-grid,.fit-grid,.data-badges{grid-template-columns:1fr}
+      .btn{width:100%}
+      .hero-actions{align-items:stretch}
+      .profile{align-items:flex-start;flex-direction:column}
+      .time-item{grid-template-columns:54px 1fr;gap:10px}
+      .year{font-size:.9rem;padding-left:30px}
+    }
+  
+    /* NAVER Z inspired retooling */
+    .glass{background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.04));border-color:rgba(255,255,255,.14)}
+    header{background:rgba(5,6,6,.78);border-bottom:1px solid rgba(255,255,255,.12)}
+    .brand-mark{background:#00e676;color:#04100a;box-shadow:0 14px 34px rgba(0,230,118,.24)}
+    .nav-links a:hover{background:rgba(0,230,118,.12)}
+    .hero-grid{grid-template-columns:minmax(0, 1fr);max-width:980px;margin:0 auto;text-align:left}
+    .hero{padding-top:120px}
+    .eyebrow{border-color:rgba(0,230,118,.30);background:rgba(0,230,118,.08);color:#d9ffe9}
+    .eyebrow::before{background:#00e676;box-shadow:0 0 0 5px rgba(0,230,118,.12)}
+    .btn.primary{background:#00e676;color:#031008;box-shadow:0 18px 42px rgba(0,230,118,.22)}
+    .btn.secondary{border-color:rgba(255,255,255,.16)}
+    .gradient{background:linear-gradient(135deg,#fff,#00e676 72%,#7df8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .section-kicker{color:#00e676}
+    .metric,.fit-card,.project-card,.panel,.time-content,.future-card,.activity-item,.role-summary{border-radius:30px}
+    .metric em{background:rgba(0,230,118,.10);border-color:rgba(0,230,118,.22);color:#d9ffe9}
+    .filter.active{background:#00e676;color:#04100a}
+    .tag.industry{background:rgba(0,230,118,.12);color:#d9ffe9;border-color:rgba(0,230,118,.26)}
+    .tag.role{background:rgba(125,248,255,.10);color:#d8fbff;border-color:rgba(125,248,255,.18)}
+    .title-logo.firebird-logo-mark{display:inline-block;width:46px;height:46px;border-radius:14px;background:url('assets/firebird_logo_mark.png') center/contain no-repeat rgba(255,255,255,.94);box-shadow:0 0 0 1px rgba(255,255,255,.18),0 12px 28px rgba(0,0,0,.25);padding:0;vertical-align:middle}
+    .title-with-logo{display:inline-flex;align-items:center;gap:12px;line-height:1.2}
+    .metrics-grid{grid-template-columns:repeat(3,1fr)}
+    .metric{padding:24px}
+    .metric strong{font-size:2.25rem}
+    @media (max-width:720px){.metrics-grid{grid-template-columns:1fr 1fr}}
+    @media (max-width:460px){.metrics-grid{grid-template-columns:1fr}}
+
+  
+    .profile-only{margin-top:28px;padding:30px}
+    .profile-only .profile{margin-bottom:0}
+    .profile-only .avatar{width:104px;height:104px;border-radius:32px}
+    @media (max-width:720px){.profile-only{padding:22px}.profile-only .avatar{width:86px;height:86px}}
+
+  
+    #about{padding-top:48px}
+
+  </style>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<header>
+<div class="container nav">
+<a aria-label="홈으로 이동" class="brand" href="#home">
+<span class="brand-mark">YS</span>
+<span>차윤수 · Portfolio</span>
+</a>
+<nav aria-label="주요 메뉴" class="nav-links" id="navLinks">
+<a href="#fit">직무 적합성</a>
+<a href="#projects">대표 경험</a>
+<a href="#timeline">성장 흐름</a>
+<a href="#future">앞으로의 여정</a>
+</nav>
+<button aria-controls="navLinks" aria-expanded="false" class="menu-btn" id="menuBtn">메뉴</button>
+</div>
+</header>
+<main id="main">
+<section class="hero" id="home">
+<div class="container hero-grid">
+<div>
+<span class="eyebrow">Partnership · Data Analysis · Global Community</span>
+<h1>숫자로 마음을,<br/><span class="gradient">세상을 움직이자</span></h1>
+<p class="lead">숫자 뒤에 있는 사람의 마음과 행동을 읽고, 스포츠·콘텐츠·커뮤니티 현장에서 브랜드와 참여가 움직이는 구조를 만들어온 사람입니다.</p>
+<div class="hero-actions">
+<a class="btn primary" href="#projects">경험/경력 보기</a>
+</div>
+</div>
+<aside aria-label="프로필 요약" class="hero-card profile-only glass">
+<div class="profile">
+<div class="avatar"><img alt="차윤수 프로필 이미지" src="data:image/jpeg;base64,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"/></div>
+<div>
+<h2>차윤수</h2>
+<p>Hanyang University · Sports Industry &amp; Management</p>
+</div>
+</div>
+</aside>
+</div>
+</section>
+<section id="about">
+<div class="container dashboard">
+<div class="panel glass">
+<h3>기본 정보</h3>
+<ul class="facts">
+<li><b>학력</b><span>낙동고등학교 · 한양대학교 스포츠매니지먼트전공 / 경영학부 다중전공</span></li>
+<li><b>교환학생</b><span>Northern Arizona University · Business Management</span></li>
+<li><b>학점</b><span>4.47</span></li>
+<li><b>어학</b><span>OPIc IH</span></li>
+<li><b>수상</b><span>올해의 낙동인상, 2021 동아리야 멘토링하자 보건복지부 장관상, 한양대학교 스포츠산업학회 우수활동상, 한양학업우수상, 마케팅 잡 프로젝트 2기 우수상</span></li>
+</ul>
+</div>
+<div class="panel glass">
+<h3>경력 사항</h3>
+<ul class="facts">
+<li><b>2021</b><span>한양대학교 스포츠산업학회 회원</span></li>
+<li><b>2021</b><span>한양대학교 중앙동아리 아마야구부 총무</span></li>
+<li><b>2022</b><span>한양대학교 스포츠산업학과 산학연관 e스포츠 대회 제작 프로젝트 HY-CLASS 방송팀장</span></li>
+<li><b>2022</b><span>한양대학교 중앙동아리 아마야구부 회장</span></li>
+<li><b>2022</b><span>스포츠매니지먼트전공 학생회 총무</span></li>
+<li><b>2022</b><span>한양대학교 스포츠산업학회 18기 학회장</span></li>
+<li><b>2024</b><span>한양대학교 중앙동아리 아마야구부 감독</span></li>
+<li><b>2024</b><span>FINE PLAY 비즈니스셀</span></li>
+<li><b>2024~2025</b><span>스포츠매니지먼트전공 학생회</span></li>
+<li><b>2026</b><span>NAU SOFTBALL 주장 및 단장</span></li>
+</ul>
+</div>
+</div>
+</section>
+<section aria-label="차윤수를 설명하는 숫자" class="metrics">
+<div class="container">
+<div class="section-head">
+<div>
+<div class="section-kicker">Key Numbers</div>
+<h2 class="section-title">차윤수를 설명하는 숫자</h2>
+</div>
+</div>
+</div>
+<div class="container metrics-grid">
+<div class="metric glass"><strong>4.47</strong><span>전공 학점</span><em>꾸준함과 학업 몰입</em></div>
+<div class="metric glass"><strong>5년+</strong><span>조직 장기 운영</span><em>브랜딩·리더십·조직 경험</em></div>
+<div class="metric glass"><strong>7개 국적</strong><span>글로벌 커뮤니티 운영 경험</span><em>문화 차이를 읽는 커뮤니케이션</em></div>
+</div>
+</section>
+<section id="fit">
+<div class="container">
+<div class="section-head">
+<div>
+<div class="section-kicker">Personal Profile</div>
+<h2 class="section-title">어떤 사람인가?</h2>
+</div>
+</div>
+<div class="fit-grid">
+<article class="fit-card glass">
+<span class="mini">01 · Quantifying Value</span>
+<h3>무형의 가치를 숫자로 증명하는 사람</h3>
+<p>스포츠매니지먼트전공으로서 경기, 팬심, 커뮤니티처럼 눈에 보이지 않는 가치를 수치와 지표로 설명해왔습니다. 대표적으로 한국스포츠과학원 『스포츠과학』 173호에서 KBO 인기 원인을 통계적으로 분석했습니다.</p>
+</article>
+<article class="fit-card glass">
+<span class="mini">02 · Partnership Builder</span>
+<h3>이해관계자의 니즈를 읽어 동행자를 만드는 사람</h3>
+<p>파트너가 원하는 노출, 브랜딩, 고객 접점과 참여자가 원하는 경험을 함께 파악해 협업을 만들어왔습니다. HY-CLASS 51.6% 스폰서십, 마케팅 잡 프로젝트 2기 CTR KPI 111%, HYSS 야구대회 스폰, FIREBIRD 기업 협업 콘텐츠가 대표 사례입니다.</p>
+</article>
+<article class="fit-card glass">
+<span class="mini">03 · Global Connector</span>
+<h3>글로벌 환경에서 관계를 지속시키는 사람</h3>
+<p>NAU SOFTBALL을 7개 국적 55명이 함께하는 커뮤니티로 키웠습니다. 16주간의 인류학 수업과 현지 활동을 통해 문화가 소통 방식에 반영되는 과정을 배웠고, 현재도 소셜미디어로 관계를 이어가고 있습니다.</p>
+</article>
+<article class="fit-card glass">
+<span class="mini">04 · Deep Dive</span>
+<h3>빠지면 제대로 몰입해 결과까지 만드는 사람</h3>
+<p>좋아하는 대상이 생기면 관찰로 끝내지 않고, 직접 운영하고 수치로 증명하며 주변 사람까지 끌어들이는 방식으로 확장해왔습니다. FIREBIRD, HY-CLASS, NAU SOFTBALL 모두 이런 몰입이 만든 결과입니다.</p>
+</article>
+</div>
+</div>
+</section>
+
+<section id="projects">
+<div class="container">
+<div class="section-head">
+<div>
+<div class="section-kicker">Experience & Career</div>
+<h2 class="section-title">경험/경력</h2>
+</div>
+</div>
+<div aria-label="프로젝트 필터" class="filters">
+<button class="filter active" data-filter="featured">경험/경력</button>
+<button class="filter" data-filter="all">전체</button>
+</div>
+<div aria-label="직무별 키워드 필터" class="role-filters" id="roleFilters">
+<div class="role-filter-label">전체 경험을 직무별로 보기</div>
+<div class="role-filter-buttons">
+<button class="role-filter active" data-role="all">전체 직무</button>
+<button class="role-filter" data-role="상품 기획">상품 기획</button>
+<button class="role-filter" data-role="기획·전략">기획·전략</button>
+<button class="role-filter" data-role="브랜딩">브랜딩</button>
+<button class="role-filter" data-role="PR">PR</button>
+<button class="role-filter" data-role="콘텐츠 마케팅">콘텐츠 마케팅</button>
+<button class="role-filter" data-role="퍼포먼스 마케팅">퍼포먼스 마케팅</button>
+<button class="role-filter" data-role="데이터 분석">데이터 분석</button>
+<button class="role-filter" data-role="제휴/파트너십">제휴/파트너십</button>
+<button class="role-filter" data-role="스폰서십">스폰서십</button>
+<button class="role-filter" data-role="행사 기획">행사 기획</button>
+<button class="role-filter" data-role="커뮤니티 운영">커뮤니티 운영</button>
+<button class="role-filter" data-role="방송 기획">방송 기획</button>
+<button class="role-filter" data-role="리서치">리서치</button>
+<button class="role-filter" data-role="글로벌 마케팅">글로벌 마케팅</button>
+<button class="role-filter" data-role="콘텐츠 집필">콘텐츠 집필</button>
+<button class="role-filter" data-role="리더십">리더십</button>
+<button class="role-filter" data-role="커뮤니케이션">커뮤니케이션</button>
+</div>
+</div>
+<div class="projects">
+<article class="project-card glass" data-category="partnership branding esports" data-featured="true" data-industry="e스포츠" data-roles="상품 기획|기획·전략|브랜딩|제휴/파트너십|스폰서십">
+<div class="project-top">
+<div>
+<div class="tag-row"><span class="tag industry">e스포츠</span><span class="tag role">상품 기획</span><span class="tag role">기획·전략</span><span class="tag role">브랜딩</span><span class="tag role">제휴/파트너십</span><span class="tag role">스폰서십</span></div>
+<h3>🎮 e스포츠론 e스포츠 대회 기획 및 제작 방안 마련</h3>
+</div>
+<span class="period">2021년 2학기</span>
+</div>
+<div class="role-summary">
+<b>직무/프로젝트</b>
+<p>2021년 2학기 e스포츠론 파이널 프로젝트로 e스포츠 대회를 기획했습니다. 무분별한 대회 기획이 아니라, 코로나19로 위축된 교류와 소속감 강화를 목적으로 대회 정체성을 설정하고 이에 맞는 브랜딩, 상품, 스폰서십 구조를 설계했습니다.</p>
+</div>
+<div class="activity-stack">
+<div class="activity-item">
+<span class="activity-label">활동 1</span>
+<h4>대회 브랜딩·상품 스폰서십 체결</h4>
+<div class="activity-table">
+<div class="activity-row"><div class="activity-cell activity-key">문제/목표</div><div class="activity-cell activity-value">코로나19 이후 교류가 위축된 상황에서, e스포츠 대회가 단순 경기 운영에 그치지 않고 참가자의 소속감과 성취감을 만드는 경험으로 설계될 필요가 있었습니다. 이에 대회의 정체성을 강화할 수 있는 브랜딩 상품을 기획하고, 외부 기업과의 협업을 통해 상품 제작과 운영비 절감이 동시에 가능한 스폰서십 구조를 만드는 것을 목표로 삼았습니다.</div></div>
+<div class="activity-row"><div class="activity-cell activity-key">기획</div><div class="activity-cell activity-value">참가 동기가 단순 물질적 보상보다 명예와 새로운 경험 획득에 있다는 점에 착안해, 4강 진출 팀 대상 팀 유니폼 지급을 핵심 상품으로 제안했습니다.</div></div>
+<div class="activity-row"><div class="activity-cell activity-key">스폰서십</div><div class="activity-cell activity-value">한양대학교 창업지원단 수혜 기업 ‘나인티 플러스’를 대상으로 학교 기반 대회와의 연계성, e스포츠 유니폼 제작을 통한 사업 분야 확장 가능성, 경기 배너·장면 전환 광고·개인 수상자 상 네이밍 등 노출 자산을 묶어 제안했습니다.</div></div>
+<div class="activity-row"><div class="activity-cell activity-key">성과</div><div class="activity-cell activity-value">운영비 약 10% 규모의 스폰서십 계약 구조를 설계했고, 유니폼을 참가자의 소속감과 대회 브랜딩을 동시에 강화하는 경험형 상품으로 연결했습니다.</div></div>
+</div>
+</div>
+</div>
+<div class="impact">
+<div><strong>10%</strong><span>운영비 규모 스폰서십 구조 설계</span></div>
+<a class="contract-link" href="https://docs.google.com/document/d/1uTZoTguew4w8cukz2aM0urEqdOhXEnhr/edit?usp=sharing&ouid=112853987910476103974&rtpof=true&sd=true" target="_blank" rel="noopener noreferrer"><strong>계약서</strong><span>나인티 플러스 스폰서십 자료로 이동</span></a>
+</div>
+</article>
+<article class="project-card glass" data-category="data partnership growth esports" data-featured="true" data-industry="e스포츠" data-roles="방송 기획|상품 기획|제휴/파트너십|스폰서십|행사 기획">
+<div class="project-top">
+<div>
+<div class="tag-row"><span class="tag industry">e스포츠</span><span class="tag role">방송 기획</span><span class="tag role">상품 기획</span><span class="tag role">제휴/파트너십</span><span class="tag role">스폰서십</span><span class="tag role">행사 기획</span></div>
+<h3>🎙️ HY-CLASS e스포츠 방송 기획·운영 팀장</h3>
+</div>
+<span class="period">대학교 1학년 겨울방학</span>
+</div>
+<div class="role-summary">
+<b>직무/프로젝트</b>
+<p>한양대학교 스포츠산업학과 산학연관 강의 e스포츠론 프로젝트 우승팀으로서 대회를 기획했습니다. 방송팀장으로서 파트너사 관리, 계약 체결, 준결승·결승 생방송 기획·운영을 담당했습니다.</p>
+</div>
+<div class="activity-stack">
+<div class="activity-item">
+<span class="activity-label">활동 1</span>
+<h4>파트너사 관리 및 스폰서십 계약 체결</h4>
+<div class="activity-table">
+<div class="activity-row"><div class="activity-cell activity-key">문제/목표</div><div class="activity-cell activity-value">한정된 운영 예산 안에서 대회의 방송 완성도와 참가자 경험을 동시에 높여야 했습니다. 단순 후원이 아니라 파트너사의 노출·브랜딩 니즈와 대회 운영에 필요한 자원을 연결하는 구조가 필요했습니다.</div></div>
+<div class="activity-row"><div class="activity-cell activity-key">실행</div><div class="activity-cell activity-value">파트너사가 얻을 수 있는 경기 배너, 방송 장면 전환 광고, 수상자 상 네이밍, 현장·온라인 노출 자산을 정리하고, 각 파트너사의 목표와 대회 운영 니즈를 맞춰 제안했습니다.</div></div>
+<div class="activity-row"><div class="activity-cell activity-key">성과</div><div class="activity-cell activity-value">HY-CLASS 운영 예산의 51.6%를 스폰서십으로 충당하며, 파트너사의 노출·브랜딩 니즈와 대회 운영에 필요한 자원을 연결했습니다.</div></div>
+</div>
+</div>
+<div class="activity-item">
+<span class="activity-label">활동 2</span>
+<h4>준결승·결승 생방송 기획 및 운용</h4>
+<div class="activity-table">
+<div class="activity-row"><div class="activity-cell activity-key">기획</div><div class="activity-cell activity-value">결승 방송의 화제성과 전문성을 높이기 위해 초청 해설에 예산을 집중하고, 방송 송출 경험 부족을 보완하기 위해 전문 옵저버와 방송 운용 인력을 함께 섭외했습니다.</div></div>
+<div class="activity-row"><div class="activity-cell activity-key">오프닝</div><div class="activity-cell activity-value">한양대학교 댄스동아리와 협업해 리그 오브 레전드 세계관의 가상 K-pop 그룹 K/DA 콘셉트를 활용한 뮤직 릴레이 댄스를 오프닝 무대로 구성했습니다. 게임 IP, 음악, 퍼포먼스를 결합해 e스포츠 대회의 몰입감을 높이는 방송형 오프닝 콘텐츠로 설계했습니다.</div></div>
+<div class="activity-row"><div class="activity-cell activity-key">운영</div><div class="activity-cell activity-value">대회 직전 초청 해설 공백이 발생하자 후보군을 빠르게 재정리하고, 리스크·인지도·해설 역량·콘텐츠 확장성을 기준으로 갱맘, 이창석을 직접 컨택해 섭외했습니다.</div></div>
+<div class="activity-row"><div class="activity-cell activity-key">성과</div><div class="activity-cell activity-value">결승 생중계 노출 약 12,000회, 순 시청자 1,365명, 평균 대비 조회수 약 2,300회 증가를 기록했습니다.</div></div>
+</div>
+</div>
+</div>
+<div class="impact">
+<div class="sponsor-green"><strong>51.6%</strong><span>운영 예산 스폰서십 충당</span></div>
+<div><strong>12,000+</strong><span>결승 생중계 노출 수</span></div>
+<div><strong>1,365</strong><span>결승전 순 시청자</span></div>
+<a class="report-link" href="https://drive.google.com/file/d/1K8vYXOMy6T99g91WIM8epzLs9JuXP0GL/view?usp=sharing" target="_blank" rel="noopener noreferrer"><strong>📊 성과보고</strong><span>HY-CLASS 성과보고 PPT로 이동</span></a>
+</div>
+</article>
+<article class="project-card glass" data-category="community branding growth partnership" data-featured="true" data-industry="스포츠산업" data-roles="PR|리더십|커뮤니케이션|행사 기획|제휴/파트너십|스폰서십">
+<div class="project-top">
+<div>
+<div class="tag-row"><span class="tag industry">스포츠산업</span><span class="tag role">PR</span><span class="tag role">리더십</span><span class="tag role">커뮤니케이션</span><span class="tag role">행사 기획</span><span class="tag role">제휴/파트너십</span><span class="tag role">스폰서십</span></div>
+<h3>🎓 한양대학교 스포츠산업학회 18기 학회장</h3>
+</div>
+<span class="period">대학교 2-2학기</span>
+</div>
+<div class="role-summary">
+<b>직무/프로젝트</b>
+<p>코로나19 이후 감소한 대학생 간 교류를 회복하고, HYSS의 대학 스포츠 네트워크 역할 강화를 목적으로 한 학기 조직 운영과 프로그램에 집중했습니다. 정량 목표는 인스타그램 팔로워 성장률로 설정했습니다.</p>
+</div>
+<div class="activity-stack">
+<div class="activity-item">
+<span class="activity-label">활동 1</span>
+<h4>스포츠산업 세미나 “Say-Hy”</h4>
+<div class="activity-table">
+<div class="activity-row"><div class="activity-cell activity-key">목표</div><div class="activity-cell activity-value">대학 스포츠의 문제점을 함께 분석하고 활성화 방안을 제안하는 세미나를 통해, 스포츠산업 진로를 희망하는 대학생 간 협업을 촉진하고 커뮤니티를 형성하고자 했습니다.</div></div>
+<div class="activity-row"><div class="activity-cell activity-key">구성</div><div class="activity-cell activity-value">총 4개 팀, 3개 학교, 30명이 참가했습니다. 참가자들이 대학 스포츠의 문제를 각자의 관점에서 분석하고, 실제 실행 가능한 마케팅 방안을 논의하는 구조로 운영했습니다.</div></div>
+<div class="activity-row"><div class="activity-cell activity-key">회고/반성</div><div class="activity-cell activity-value">우승팀 아이디어를 외부기관 제안서로 연결하는 단계까지는 도달하지 못했습니다. 이 경험을 통해 데이터 분석 역량뿐 아니라, 협업 대상이 무엇을 필요로 하는지 먼저 파악하는 커뮤니케이션 역량이 중요하다는 점을 느꼈습니다.</div></div>
+</div>
+</div>
+<div class="activity-item">
+<span class="activity-label">활동 2</span>
+<h4>2022 WORLD CUP QATAR Viewing Party</h4>
+<div class="activity-table">
+<div class="activity-row"><div class="activity-cell activity-key">기획</div><div class="activity-cell activity-value">월드컵이라는 대중적 스포츠 이벤트를 활용해 대학생 간 교류를 활성화하고, 이를 매개로 HYSS에 대한 신규 인지와 참여를 확대하고자 했습니다.</div></div>
+<div class="activity-row"><div class="activity-cell activity-key">실행</div><div class="activity-cell activity-value">행사 콘셉트와 운영 방식을 기획하고 참가 대상 대학생을 모집했습니다. 참가자가 인증 이미지와 HYSS 계정 태그를 게시하면 경품 응모권을 제공하는 방식으로, 오프라인 참여를 온라인 채널 확산으로 연결했습니다.</div></div>
+<div class="activity-row"><div class="activity-cell activity-key">성과</div><div class="activity-cell activity-value">총 12개 대학, 40명이 참여했고, 참가자 중 약 50%가 SNS 이벤트에 참여했습니다. 오프라인 행사를 HYSS 채널 노출과 커뮤니티 확산으로 연결한 사례입니다.</div></div>
+</div>
+</div>
+<div class="activity-item">
+<span class="activity-label">활동 3</span>
+<h4>HYSS 주최 야구대회 동계혈전(冬季血戰) 기획</h4>
+<div class="activity-table">
+<div class="activity-row"><div class="activity-cell activity-key">목표</div><div class="activity-cell activity-value">대학 클럽 야구 활성화와 HYSS 18기의 최대 규모 오프라인 행사 운영을 목표로 삼았습니다. 학회가 스포츠산업 네트워크를 실제 현장 행사로 확장하는 프로젝트로 기획했습니다.</div></div>
+<div class="activity-row"><div class="activity-cell activity-key">근거</div><div class="activity-cell activity-value">코로나 이전 HYSS의 오프라인 활동 참여율과 소셜미디어 파급력을 근거로, 오프라인 스포츠 행사가 학회 인지도와 커뮤니티 결속을 높일 수 있다고 판단했습니다.</div></div>
+<div class="activity-row"><div class="activity-cell activity-key">파트너 제안</div><div class="activity-cell activity-value">코로나19 이후 위축된 대학 야구 교류를 건강하게 회복한다는 메시지를 바탕으로, 잇덴굿 왕십리점에 전체 예산 대비 약 13.6% 규모의 스폰서십을 제안했습니다.</div></div>
+<div class="activity-row"><div class="activity-cell activity-key">확장 성과</div><div class="activity-cell activity-value">파트너사는 행사 취지와 오프라인 노출 가능성에 매력을 느껴 스태프 식사를 추가 지급했고, 백야글러브 약 19.4% 규모의 스폰서십을 역제안했습니다. 명시 금액 기준으로는 총 약 33.1%의 예산 가치를 확보했습니다.</div></div>
+<div class="activity-row"><div class="activity-cell activity-key">의미</div><div class="activity-cell activity-value">동계혈전은 학회 운영, 대학 클럽 야구 커뮤니티, 현장 행사 기획, 제휴/파트너십을 연결한 프로젝트였습니다. 파트너가 원하는 지역 노출과 브랜드 이미지를 파악하고 이를 대학 스포츠 행사와 연결했습니다.</div></div>
+</div>
+</div>
+</div>
+<div class="impact">
+<div><strong>13.6%</strong><span>잇덴굿 스폰서십 비중</span></div>
+<div><strong>19.4%</strong><span>백야글러브 스폰서십 비중</span></div>
+<div><strong>12개 대학 · 40명</strong><span>월드컵 뷰잉 파티 참여</span></div>
+<div class="sponsor-red"><strong>13%</strong><span>인스타그램 팔로워 증가율</span></div>
+</div>
+</article>
+<article class="project-card glass" data-category="data growth marketing" data-featured="true" data-industry="모빌리티" data-roles="브랜딩|PR|기획·전략|퍼포먼스 마케팅|콘텐츠 마케팅|데이터 분석">
+<div class="project-top">
+<div>
+<div class="tag-row"><span class="tag industry">모빌리티</span><span class="tag role">브랜딩</span><span class="tag role">PR</span><span class="tag role">기획·전략</span><span class="tag role">퍼포먼스 마케팅</span><span class="tag role">콘텐츠 마케팅</span><span class="tag role">데이터 분석</span></div>
+<h3>💼 고용노동부 × 한경닷컴 마케팅 잡 프로젝트 2기</h3>
+</div>
+<span class="period">대학교 3-1 방학</span>
+</div>
+<div class="role-summary">
+<b>직무/프로젝트</b>
+<p>차량용 스크린 기업 애니랙티브의 B2C 시장 진입 가능성을 높이기 위해 목표 고객을 정의하고 브랜드 인지도 향상 전략을 기획했습니다. 파트너 기업의 주목적이 심도 있는 콘텐츠 제작보다 브랜드 인지도 향상에 있다는 점에 맞춰, 소비자가 제품을 처음 인지하고 사용 장면을 직관적으로 이해할 수 있는 콘텐츠와 광고 집행에 주력했습니다.</p>
+</div>
+<div class="activity-stack">
+<div class="activity-item">
+<span class="activity-label">활동 1</span>
+<h4>시장 및 잠재고객 특성 분석</h4>
+<div class="activity-table"><div class="activity-row"><div class="activity-cell activity-key">문제</div><div class="activity-cell activity-value">브랜드 인지도가 낮은 상황에서 제품 기능과 자동차 관련 정보만 전달할 경우 잠재고객의 관심을 확보하기 어렵다고 판단했습니다.</div></div><div class="activity-row"><div class="activity-cell activity-key">분석</div><div class="activity-cell activity-value">차량용 스크린은 소비자가 제품 사용 장면을 즉각적으로 이해해야 구매 필요성을 느낄 수 있다고 보고, 제품 설명 중심이 아닌 사용 경험 중심 접근이 필요하다고 판단했습니다.</div></div></div></div>
+<div class="activity-item">
+<span class="activity-label">활동 2</span>
+<h4>콘텐츠 전략 및 Paid Media 운영</h4>
+<div class="activity-table"><div class="activity-row"><div class="activity-cell activity-key">전략</div><div class="activity-cell activity-value">잠재고객이 이미 관심을 가진 주제와 차량용 스크린의 활용 장면을 결합하면 초기 관심과 콘텐츠 참여를 높일 수 있다고 가정했습니다.</div></div><div class="activity-row"><div class="activity-cell activity-key">실행</div><div class="activity-cell activity-value">Owned Media에서 음악, 스포츠, 자동차 브랜드, 휴식 및 힐링 4개 카테고리로 반응을 실험했고, 스포츠 관련 콘텐츠의 조회수가 압도적으로 높아 향후 전략을 스포츠 콘텐츠와 제품 사용 장면의 결합으로 전환했습니다.</div></div><div class="activity-row"><div class="activity-cell activity-key">자원 배분</div><div class="activity-cell activity-value">기존 인원 이탈로 5명 프로젝트가 2명으로 감축된 상황에서 모든 콘텐츠를 동일 수준으로 제작하기보다, 성과 가능성이 확인된 스포츠 콘텐츠와 Paid Media에 자원을 집중했습니다.</div></div></div></div>
+<div class="activity-item">
+<span class="activity-label">활동 3</span>
+<h4>광고 성과 분석 및 타깃 적합성 검증</h4>
+<div class="activity-table">
+<div class="activity-row"><div class="activity-cell activity-key">타깃 설정</div><div class="activity-cell activity-value">차량 보유 가능성과 소비 여력을 고려해 고소득층 거주 지역과 신혼부부 비중이 높은 지역을 중심으로 광고 타깃을 설정했습니다. 구체적인 지역명보다 구매 여력과 라이프스타일 가능성을 기준으로 타깃을 구조화했습니다.</div></div>
+<div class="activity-row"><div class="activity-cell activity-key">성과</div><div class="activity-cell activity-value">지역별 광고 도달률, 30~45세 인구 비율, 평균 근로소득, Reach CTR이 모두 정비례 관계를 띠며 타깃 설정과 광고 집행이 적합했음을 확인했습니다. 이는 차량 구매 및 가구 소비 가능성이 높은 집단일수록 차량용 스크린의 사용 장면을 더 빠르게 이해하고, 콘텐츠 노출 이후 반응으로 이어질 가능성이 높았기 때문입니다.</div></div>
+<div class="activity-row"><div class="activity-cell activity-key">의의</div><div class="activity-cell activity-value">소셜미디어 콘텐츠 반응을 단순 조회수로만 보지 않고, 타깃 특성과 광고 지표를 함께 해석해 다음 전략 방향을 설정했다는 점에서 의미가 있었습니다. 콘텐츠 데이터 해석을 바탕으로 자원 배분과 광고 타깃을 조정한 경험입니다.</div></div>
+</div></div>
+</div>
+<div class="impact">
+<div><strong>111%</strong><span>CTR KPI 달성</span></div>
+<div><strong>895.3%</strong><span>ER KPI 달성</span></div>
+<a class="report-link" href="https://drive.google.com/file/d/1QlGluulm3clygHu62Xx-QJeuq6Pmmmsn/view?usp=sharing" target="_blank" rel="noopener noreferrer"><strong>📊 성과보고</strong><span>마케팅 잡 프로젝트 성과보고로 이동</span></a>
+<a class="award-link hankyung" href="https://www.hankyung.com/article/202508212521O" target="_blank" rel="noopener noreferrer"><strong>우수상</strong><span>관련 기사로 이동</span></a>
+</div>
+</article>
+<article class="project-card glass" data-category="marketing branding research" data-featured="false" data-industry="식품" data-roles="브랜딩|기획·전략|글로벌 마케팅|리서치">
+<div class="project-top">
+<div>
+<div class="tag-row"><span class="tag industry">식품</span><span class="tag role">브랜딩</span><span class="tag role">기획·전략</span><span class="tag role">글로벌 마케팅</span><span class="tag role">리서치</span></div>
+<h3>🍜 1st 농심 마케팅 챌린지</h3>
+</div>
+<span class="period">대학교 3-2학기</span>
+</div>
+<div class="role-summary">
+<b>직무/프로젝트</b>
+<p>신라면이 K-푸드 대표주자로서 글로벌 식품 시장에서 메인스트림으로 자리 잡기 위한 글로벌 브랜드 전략을 제안했습니다.</p>
+</div>
+<div class="activity-stack">
+<div class="activity-item">
+<span class="activity-label">활동 1</span>
+<h4>글로벌 브랜드 전략 제안 및 회고</h4>
+<div class="activity-table">
+<div class="activity-row"><div class="activity-cell activity-key">문제 정의</div><div class="activity-cell activity-value">기존 경쟁 브랜드의 시장 위치를 재탈환하는 방식보다, 신라면이 소비자에게 새로운 사용 방식과 경험을 제공하는 브랜드로 확장되어야 한다고 판단했습니다.</div></div>
+<div class="activity-row"><div class="activity-cell activity-key">제안</div><div class="activity-cell activity-value">불닭·토요스이산의 위치를 재탈환하는 관점이 아니라 ‘놀이’를 하나의 문화로 인식하고, 신라면을 가변성이 높은 음식으로 브랜딩하는 음식 플랫폼화 전략을 제안했습니다.</div></div>
+<div class="activity-row"><div class="activity-cell activity-key">회고</div><div class="activity-cell activity-value">농심 자체 제작 신라면 변형 라인 상품이 많고 세계 무대에서 이미 인기 있다는 점을 충분히 반영하지 못해 입상에는 실패했습니다. 전략 제안 전 기존 제품 포트폴리오, 국가별 소비 맥락, 경쟁 브랜드와의 차별 요소, UGC와 온라인 반응, 기업의 실행 자원을 먼저 구조화해야 한다는 점을 배웠습니다.</div></div>
+</div>
+</div>
+</div>
+</article>
+<article class="project-card glass" data-category="data branding research" data-featured="false" data-industry="스포츠미디어" data-roles="리서치|데이터 분석|콘텐츠 집필">
+<div class="project-top">
+<div>
+<div class="tag-row"><span class="tag industry">스포츠미디어</span><span class="tag role">리서치</span><span class="tag role">데이터 분석</span><span class="tag role">콘텐츠 집필</span></div>
+<h3>📘 한국스포츠과학원 스포츠과학 173호 집필 위원</h3>
+</div>
+<span class="period">정기간행물 집필 위원 활동</span>
+</div>
+<div class="role-summary">
+<b>직무/프로젝트</b>
+<p>스포츠매니지먼트 전공자로서 경기, 팬심, 커뮤니티처럼 눈에 보이지 않는 스포츠의 가치를 수치와 구조로 설명하고자 했습니다. 한국스포츠과학원 『스포츠과학』 173호에서는 KBO리그의 MZ세대 여성 팬 유입과 흥행 원인을 ‘야구의 객체화’, 야구장 경험 소비, 팬문화와 집단 동일시, 공정성에 대한 신뢰의 관점에서 분석했습니다.</p>
+</div>
+<div class="activity-stack">
+<div class="activity-item">
+<span class="activity-label">활동 1</span>
+<h4>KBO 인기 원인 분석 및 지속 흥행 방향 제안</h4>
+<div class="activity-table">
+<div class="activity-row"><div class="activity-cell activity-key">관점</div><div class="activity-cell activity-value">KBO 흥행을 단순한 소셜미디어 유행이나 스타 선수 효과가 아니라, 경기보다 야구장 공간·먹거리·응원·굿즈가 진입장벽을 낮추는 ‘야구의 객체화’ 현상으로 해석했습니다.</div></div>
+<div class="activity-row"><div class="activity-cell activity-key">분석</div><div class="activity-cell activity-value">KBO 총관중, 20대 여성 팬 비중, 여성 팬 관심도 증가, 고관여 팬 비율, 관람 경험 사례와 심층면접을 연결해 팬심과 공동체 경험이라는 정성적 현상을 데이터 기반으로 설명했습니다.</div></div>
+<div class="activity-row"><div class="activity-cell activity-key">제안</div><div class="activity-cell activity-value">현재의 흥행을 일시적 유행이 아닌 문화로 유지하기 위해서는 팬 경험의 일관성과 MZ세대가 민감하게 반응하는 공정성에 대한 신뢰를 지켜야 한다고 제안했습니다.</div></div>
+</div>
+</div>
+</div>
+</article>
+<article class="project-card glass" data-category="branding growth partnership" data-featured="true" data-industry="대학 스포츠" data-roles="브랜딩|콘텐츠 마케팅|제휴/파트너십|스폰서십|PR">
+<div class="project-top">
+<div>
+<div class="tag-row"><span class="tag industry">대학 스포츠</span><span class="tag role">브랜딩</span><span class="tag role">콘텐츠 마케팅</span><span class="tag role">제휴/파트너십</span><span class="tag role">스폰서십</span><span class="tag role">PR</span></div>
+<h3>🐦‍🔥 한양대학교 중앙동아리 아마야구부 FIREBIRD 콘텐츠팀 리브랜딩</h3>
+</div>
+<span class="period">2021 ~ 2026</span>
+</div>
+<div class="role-summary">
+<b>직무/프로젝트</b>
+<p>5년간 20여 개가 넘는 대회에서 우승한 경험에 비해 저조했던 동아리 인지도와 일관되지 않은 브랜드 운영 방식을 개선하기 위해 FIREBIRD 콘텐츠팀 리브랜딩을 진행했습니다. 한양 블루 기반의 시각 정체성, 콘텐츠 업로드 기준, 협업 콘텐츠 포맷을 정립하며 브랜딩 시작 대비 팔로워 449% 성장을 달성했습니다.</p>
+</div>
+<div class="activity-stack">
+<div class="activity-item">
+<span class="activity-label">활동 1</span>
+<h4>브랜드 정체성 및 콘텐츠 운영 체계 구축</h4>
+<div class="activity-table">
+<div class="activity-row"><div class="activity-cell activity-key">문제</div><div class="activity-cell activity-value">불새는 높은 대회 성과를 보유했지만 외부 인지도가 낮았고, 콘텐츠가 통일된 기준 없이 운영되어 구성원이 바뀔 때마다 채널 이미지와 운영 방식이 흔들렸습니다.</div></div>
+<div class="activity-row"><div class="activity-cell activity-key">실행</div><div class="activity-cell activity-value">FIREBIRD 고유색을 한양 블루 기반으로 설정하고, 한양대학교를 대표하는 중앙야구동아리이자 전국 최강 동아리라는 포지셔닝을 수립했습니다. 디자인 템플릿, 콘텐츠 유형별 업로드 기준, 시즌별 슬로건과 경기 기록 콘텐츠 운영 방식을 표준화했습니다.</div></div>
+<div class="activity-row"><div class="activity-cell activity-key">성과</div><div class="activity-cell activity-value">브랜딩 시작 대비 팔로워 449% 성장을 달성했고, 구성원 교체 이후에도 유지될 수 있는 콘텐츠 운영 체계를 구축했습니다.</div></div>
+</div>
+</div>
+<div class="activity-item">
+<span class="activity-label">활동 2</span>
+<h4>제휴 사업 기획·집행</h4>
+<div class="activity-table">
+<div class="activity-row"><div class="activity-cell activity-key">타 대학 협업</div><div class="activity-cell activity-value">경희대학교 LIONS와 학교 상징 동물이 ‘사자’로 같다는 점을 활용한 “사자왕” 콘텐츠, 고려대학교와 호랑이·사자 구도를 활용한 “산중호걸(山中豪傑)” 콘텐츠를 대표 사례로 기획했습니다. 이를 바탕으로 타 대학 야구동아리와의 협업형 경기·브랜딩 콘텐츠를 지속적으로 확장했습니다.</div></div>
+<div class="activity-row"><div class="activity-cell activity-key">기업 제휴</div><div class="activity-cell activity-value">일관된 브랜딩과 콘텐츠 운영을 인정받아 몬스터 에너지 협찬, 무신사 “GO TEAM MUSINSA” 콘텐츠 촬영, 게토레이 “FOR ME, IT’S GATORADE” 광고 촬영, 슈멜츠 협찬, 한양캠프 대학동아리 지원사업, 언더아머 “나를 돌파” 광고 촬영, KB국민카드 “지들맘대로2” 콘텐츠 촬영을 이끌었습니다.</div></div>
+<div class="activity-row"><div class="activity-cell activity-key">의미</div><div class="activity-cell activity-value">FIREBIRD 채널을 단순 활동 기록용 SNS가 아니라 외부 브랜드와 협업할 수 있는 대학 스포츠 콘텐츠 플랫폼으로 확장했습니다.</div></div>
+</div>
+</div>
+</div>
+<div class="impact">
+<div class="sponsor-green"><strong>449%</strong><span>팔로워 성장</span></div>
+<a class="instagram-link" href="https://www.instagram.com/hyu_firebird/" target="_blank" rel="noopener noreferrer"><strong>Instagram</strong><span>FIREBIRD 인스타그램으로 이동</span></a>
+</div>
+</article>
+<article class="project-card glass" data-category="community growth global" data-featured="true" data-industry="글로벌 스포츠" data-roles="커뮤니티 운영|리더십|브랜딩|행사 기획|커뮤니케이션">
+<div class="project-top">
+<div>
+<div class="tag-row"><span class="tag industry">글로벌 스포츠</span><span class="tag role">커뮤니티 운영</span><span class="tag role">리더십</span><span class="tag role">브랜딩</span><span class="tag role">행사 기획</span><span class="tag role">커뮤니케이션</span></div>
+<h3>🥎 NAU FIREBIRD SOFTBALL 팀 운영</h3>
+</div>
+<span class="period">2026</span>
+</div>
+<div class="role-summary">
+<b>직무/프로젝트</b>
+<p>교환학생 시절, 중단되어 있던 NAU 소프트볼 교내리그를 재개하고 NAU FIREBIRD SOFTBALL을 창단·운영했습니다. 부족한 수요로 판단되던 리그를 국제학생 커뮤니티와 스포츠 수업 기반 수요 조사로 설득했고, 팀 정체성·연습·경기 운영·소셜미디어를 구축해 7개 국적 55명의 글로벌 커뮤니티로 확장했습니다.</p>
+</div>
+<div class="activity-stack">
+<div class="activity-item">
+<span class="activity-label">활동 1</span>
+<h4>리그 재개 및 팀 창단</h4>
+<div class="activity-table">
+<div class="activity-row"><div class="activity-cell activity-key">문제</div><div class="activity-cell activity-value">NAU 소프트볼 교내리그는 참여 수요가 부족하다는 판단으로 중단되어 있었고, 학교 측을 설득하기 위해 실제 참가 의사를 보여주는 근거가 필요했습니다.</div></div>
+<div class="activity-row"><div class="activity-cell activity-key">실행</div><div class="activity-cell activity-value">교환학생 커뮤니티와 스포츠 수업을 활용해 참가 희망자를 모집하고, 수요를 서명과 참여 의사로 구체화했습니다. 이를 바탕으로 리그 재개 필요성과 운영 가능성을 학교 측에 제안했습니다.</div></div>
+<div class="activity-row"><div class="activity-cell activity-key">성과</div><div class="activity-cell activity-value">리그 재개 승인을 이끌어냈고, NAU FIREBIRD SOFTBALL을 창단해 주장 및 단장으로 팀 운영을 맡았습니다.</div></div>
+</div>
+</div>
+<div class="activity-item">
+<span class="activity-label">활동 2</span>
+<h4>팀 브랜딩 및 다국적 커뮤니티 운영</h4>
+<div class="activity-table">
+<div class="activity-row"><div class="activity-cell activity-key">방향</div><div class="activity-cell activity-value">단순 경기 참가팀이 아니라, 교환학생들이 운동을 매개로 서로의 문화를 공유하는 커뮤니티를 만들고자 했습니다. 동시에 아시아 주장으로서 우승에 도전하는 팀 정체성을 세웠습니다.</div></div>
+<div class="activity-row"><div class="activity-cell activity-key">실행</div><div class="activity-cell activity-value">팀 로고, 유니폼, 소셜미디어 채널, 응원 문화를 만들고 주 2회 정기 연습과 팀 파티를 운영했습니다. 경기장 안팎의 경험을 함께 설계해 참여자들이 팀에 계속 머무를 이유를 만들었습니다.</div></div>
+<div class="activity-row"><div class="activity-cell activity-key">확장</div><div class="activity-cell activity-value">초기 참가자 중심의 팀을 7개 국적 55명 규모의 커뮤니티로 성장시켰고, 현재도 소셜미디어를 통해 당시 구성원들과 관계를 이어가고 있습니다.</div></div>
+</div>
+</div>
+<div class="activity-item">
+<span class="activity-label">활동 3</span>
+<h4>경기 운영 및 성과 관리</h4>
+<div class="activity-table">
+<div class="activity-row"><div class="activity-cell activity-key">운영</div><div class="activity-cell activity-value">훈련 성과와 경기 기록을 수치화해 라인업과 전략을 조정했습니다. 실력 차이가 있는 다국적 구성원들이 함께 성장할 수 있도록 포지션, 역할, 연습 목표를 나누어 운영했습니다.</div></div>
+<div class="activity-row"><div class="activity-cell activity-key">성과</div><div class="activity-cell activity-value">예선 전승을 기록하며 팀의 경쟁력을 증명했고, 교환학생 커뮤니티 안에서 NAU FIREBIRD SOFTBALL을 하나의 문화로 자리 잡게 만들었습니다.</div></div>
+</div>
+</div>
+</div>
+<div class="impact">
+<div class="sponsor-green"><strong>7개 국적 · 55명</strong><span>글로벌 소프트볼 커뮤니티</span></div>
+<a class="instagram-link" href="https://www.instagram.com/nau_firebird/" target="_blank" rel="noopener noreferrer"><strong>Instagram</strong><span>NAU FIREBIRD 인스타그램으로 이동</span></a>
+</div>
+</article>
+</div>
+</div>
+</section>
+<section id="timeline">
+<div class="container">
+<div class="section-head">
+<div>
+<div class="section-kicker">Road to Global Partnership</div>
+<h2 class="section-title">차윤수가 글로벌 파트너십 선구자가 되기 위해 가는 길</h2>
+</div>
+</div>
+<div class="timeline">
+<div class="time-item"><span class="dot"></span><div class="year">2021<br/>~2026</div><div class="time-content"><b>FIREBIRD 콘텐츠팀 리브랜딩</b><span>대학 스포츠 조직을 브랜드로 운영하고 외부 기업과 협업 가능한 콘텐츠 자산으로 확장하는 법을 익혔습니다.</span></div></div>
+<div class="time-item"><span class="dot"></span><div class="year">1-2</div><div class="time-content"><b>e스포츠 스폰서십 기획</b><span>대회의 목적에 맞는 상품·브랜딩·스폰서십 구조를 설계하며 무형의 경험을 협업 가능한 자산으로 전환하는 관점을 만들었습니다.</span></div></div>
+<div class="time-item"><span class="dot"></span><div class="year">1학년<br/>겨울</div><div class="time-content"><b>HY-CLASS 방송 및 제휴/파트너십</b><span>파트너사 관리, 계약 체결, 생방송 기획을 통해 콘텐츠 운영과 사업 협업을 동시에 경험했습니다.</span></div></div>
+<div class="time-item"><span class="dot"></span><div class="year">2-2</div><div class="time-content"><b>스포츠산업학회 18기 학회장</b><span>행사 기획, 스폰서십 설계, 커뮤니티 운영을 한 학기 조직 운영 안에서 통합적으로 수행했습니다.</span></div></div>
+<div class="time-item"><span class="dot"></span><div class="year">3-1<br/>방학</div><div class="time-content"><b>애니랙티브 마케팅 프로젝트</b><span>콘텐츠 반응과 광고 지표를 연결해 타깃 적합성을 검증하며 데이터 해석 역량을 실무형으로 확장했습니다.</span></div></div>
+<div class="time-item"><span class="dot"></span><div class="year">3-2</div><div class="time-content"><b>리서치·브랜드 전략 심화</b><span>KBO 흥행 구조 분석과 농심 챌린지를 통해 현상 해석, 브랜드 전략, 제안서 작성의 폭을 넓혔습니다.</span></div></div>
+<div class="time-item"><span class="dot"></span><div class="year">2026</div><div class="time-content"><b>NAU FIREBIRD SOFTBALL 운영</b><span>다국적 커뮤니티를 직접 구축·운영하며 글로벌 사용자와 파트너를 연결하는 감각을 실전에서 익혔습니다.</span></div></div>
+</div>
+</div>
+</section>
+<section id="future">
+<div class="container">
+<div class="section-head">
+<div>
+<div class="section-kicker">Next Journey</div>
+<h2 class="section-title">앞으로의 여정</h2>
+</div>
+</div>
+<div class="future-grid">
+<details class="future-card glass" open>
+<summary>
+<div>
+<span class="future-date">Next Step</span>
+<h3>NAVER Z 입사</h3>
+<p>메타버스 데이터와 글로벌 파트너십을 직접 연결하는 실무 단계</p>
+</div>
+<span class="expand">＋</span>
+</summary>
+<div class="future-body">
+<p>ZEPETO 제휴 데이터 분석 직무에서 브랜드와 이용자를 연결하는 지표를 실무적으로 해석하고 싶습니다. 방문·체류·아이템 구매·콘텐츠 반응 데이터를 기반으로 파트너사의 니즈를 읽고, 더 많은 국내외 브랜드가 글로벌 이용자와 만날 수 있도록 돕는 일을 목표로 합니다.</p>
+</div>
+</details>
+<details class="future-card glass">
+<summary>
+<div>
+<span class="future-date">2026.08</span>
+<h3>SQLD 취득</h3>
+<p>데이터 해석을 넘어 직접 다룰 수 있는 기반 강화</p>
+</div>
+<span class="expand">＋</span>
+</summary>
+<div class="future-body">
+<p>SQLD 취득을 통해 플랫폼 데이터 구조를 보다 체계적으로 이해하고, 분석가·마케터·사업 담당자와의 협업에서도 공통 언어를 확보할 계획입니다.</p>
+</div>
+</details>
+<details class="future-card glass">
+<summary>
+<div>
+<span class="future-date">2026 후반기</span>
+<h3>OPIC AL 달성</h3>
+<p>글로벌 커뮤니케이션 역량을 실무 수준으로 고도화</p>
+</div>
+<span class="expand">＋</span>
+</summary>
+<div class="future-body">
+<p>NAU 교환학생 경험과 글로벌 커뮤니티 운영 경험을 바탕으로, 영어 커뮤니케이션을 비즈니스 수준까지 끌어올려 해외 파트너와의 협업 범위를 넓히고자 합니다.</p>
+</div>
+</details>
+<details class="future-card glass">
+<summary>
+<div>
+<span class="future-date">Long Term</span>
+<h3>글로벌 파트너십 전략가</h3>
+<p>데이터, 브랜드, 커뮤니티를 연결하는 사람으로 성장</p>
+</div>
+<span class="expand">＋</span>
+</summary>
+<div class="future-body">
+<p>장기적으로는 데이터 기반으로 적합한 파트너사를 발굴하고, 서비스 안에서 브랜드·콘텐츠·커뮤니티 경험이 자연스럽게 연결되는 협업 구조를 설계하는 글로벌 파트너십 전략가가 되는 것이 목표입니다.</p>
+</div>
+</details>
+</div>
+</div>
+</section>
+</main>
+<footer>
+<div class="container footer-inner">
+<span>© <span id="year"></span> 차윤수. Portfolio.</span>
+<span>Global Partnership Portfolio</span>
+</div>
+</footer>
+<a aria-label="맨 위로" class="to-top" href="#home" id="toTop">↑</a>
+<script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    }));
+
+    const filters = document.querySelectorAll('.filter');
+    const roleFilters = document.getElementById('roleFilters');
+    const roleButtons = document.querySelectorAll('.role-filter');
+    const cards = document.querySelectorAll('.project-card');
+    let currentMainFilter = document.querySelector('.filter.active')?.dataset.filter || 'featured';
+    let currentRoleFilter = 'all';
+
+    const setActiveRole = (role) => {
+      currentRoleFilter = role;
+      roleButtons.forEach(btn => btn.classList.toggle('active', btn.dataset.role === role));
+    };
+
+    const applyProjectFilter = () => {
+      roleFilters?.classList.toggle('show', currentMainFilter === 'all');
+
+      cards.forEach(card => {
+        const featured = card.dataset.featured === 'true';
+        const roles = (card.dataset.roles || '').split('|').map(role => role.trim()).filter(Boolean);
+
+        let show = currentMainFilter === 'all' || (currentMainFilter === 'featured' && featured);
+
+        if (show && currentMainFilter === 'all' && currentRoleFilter !== 'all') {
+          show = roles.includes(currentRoleFilter);
+        }
+
+        card.style.display = show ? 'flex' : 'none';
+      });
+    };
+
+    filters.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filters.forEach(f => f.classList.remove('active'));
+        btn.classList.add('active');
+        currentMainFilter = btn.dataset.filter;
+
+        if (currentMainFilter !== 'all') {
+          setActiveRole('all');
+        }
+
+        applyProjectFilter();
+      });
+    });
+
+    roleButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        setActiveRole(btn.dataset.role);
+        applyProjectFilter();
+      });
+    });
+
+    applyProjectFilter();
+
+    const toTop = document.getElementById('toTop');
+    window.addEventListener('scroll', () => {
+      toTop.classList.toggle('show', window.scrollY > 600);
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
